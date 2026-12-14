@@ -42,7 +42,7 @@ public class Transaction {
     @Column(nullable = false)
     private LocalDate date;
 
-    @Column(columnDefinition = "TEXT DEFAULT ''")
+    @Column(columnDefinition = "TEXT")
     private String description;
 
     @Column(name = "created_at", updatable = false)

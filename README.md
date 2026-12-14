@@ -154,7 +154,7 @@ You can inspect the relational tables and run queries against the local database
 
 1. **Open the workspace in VS Code**:
    - Open `expense-tracker/` in VS Code (`File` → `Open Folder...`).
-2. **Terminal 1 — Start the Backend (Spring Boot on port `8080`)**:
+2. **Terminal 1 — Start the Backend (Spring Boot on port `8081`)**:
    - Open an integrated terminal (`Ctrl + \``) and run:
      ```powershell
      cd backend
