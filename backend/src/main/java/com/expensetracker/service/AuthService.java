@@ -15,6 +15,11 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDate;
 
+/**
+ * Authentication business logic.
+ * Called by: controller/AuthController.java
+ * Calls: repository/UserRepository.java, repository/TransactionRepository.java, security/JwtUtil.java
+ */
 @Service
 public class AuthService {
 
@@ -34,17 +39,19 @@ public class AuthService {
     }
 
     /**
-     * Register a new user account.
+     * Register a new user account, hash password with BCrypt, and return a JWT.
      */
     public AuthResponse register(RegisterRequest request) {
-        if (userRepository.existsByEmail(request.getEmail())) {
+        String email = normalizeEmail(request.getEmail());
+
+        if (userRepository.existsByEmail(email)) {
             throw new ResponseStatusException(HttpStatus.CONFLICT,
                     "An account with this email already exists");
         }
 
         User user = User.builder()
-                .name(request.getName())
-                .email(request.getEmail())
+                .name(request.getName().trim())
+                .email(email)
                 .password(passwordEncoder.encode(request.getPassword()))
                 .build();
 
@@ -62,10 +69,12 @@ public class AuthService {
     }
 
     /**
-     * Authenticate an existing user.
+     * Authenticate an existing user and issue a JWT token.
      */
     public AuthResponse login(LoginRequest request) {
-        User user = userRepository.findByEmail(request.getEmail())
+        String email = normalizeEmail(request.getEmail());
+
+        User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.UNAUTHORIZED, "Invalid email or password"));
 
@@ -82,6 +91,10 @@ public class AuthService {
                 .email(user.getEmail())
                 .message("Welcome back, " + user.getName() + "! 👋")
                 .build();
+    }
+
+    private String normalizeEmail(String email) {
+        return email == null ? "" : email.trim().toLowerCase();
     }
 
     /**

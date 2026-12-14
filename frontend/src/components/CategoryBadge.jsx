@@ -1,3 +1,8 @@
+/**
+ * Category styling registry and badge component.
+ * Defines: icon, foreground color, and pastel background for each transaction category.
+ * Used by: components/TransactionList.jsx (via getCategoryConfig).
+ */
 const CATEGORY_CONFIG = {
   Food:          { icon: '🍔', color: '#ffb347', bg: '#fff5e6' },
   Travel:        { icon: '✈️', color: '#87ceeb', bg: '#e8f4f8' },

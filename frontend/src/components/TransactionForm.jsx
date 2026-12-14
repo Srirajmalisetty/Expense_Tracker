@@ -2,13 +2,18 @@ import { useState, useEffect } from 'react';
 
 const EXPENSE_CATEGORIES = ['Food', 'Travel', 'Shopping', 'Bills', 'Health', 'Entertainment', 'Other'];
 const INCOME_CATEGORIES = ['Salary', 'Investment', 'Freelance', 'Other'];
+const todayLocal = () => new Date().toLocaleDateString('en-CA');
 
+/**
+ * Add / Edit transaction form (renders inline on Home or as a modal when `editData` is provided).
+ * Defines: form state, client-side validation, and submit handler passed from pages/Home.jsx.
+ */
 export default function TransactionForm({ onSubmit, editData, onClose }) {
   const [form, setForm] = useState({
     type: 'Expense',
     amount: '',
     category: '',
-    date: new Date().toISOString().split('T')[0],
+    date: todayLocal(),
     description: '',
   });
   const [errors, setErrors] = useState({});
@@ -62,7 +67,7 @@ export default function TransactionForm({ onSubmit, editData, onClose }) {
         amount: parseFloat(form.amount),
       });
       if (!editData) {
-        setForm({ type: 'Expense', amount: '', category: '', date: new Date().toISOString().split('T')[0], description: '' });
+        setForm({ type: 'Expense', amount: '', category: '', date: todayLocal(), description: '' });
       }
     } catch (err) {
       const msg = err.response?.data?.error || err.response?.data?.errors || 'Something went wrong';

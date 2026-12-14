@@ -2,6 +2,10 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { authAPI } from '../services/api';
 
+/**
+ * Login page component.
+ * Defines: email/password login form and one-click guest demo login via services/api.js (authAPI).
+ */
 export default function Login({ onLogin }) {
   const [form, setForm] = useState({ email: '', password: '' });
   const [error, setError] = useState('');
@@ -40,7 +44,7 @@ export default function Login({ onLogin }) {
       onLogin(res.data);
       navigate('/');
     } catch (err) {
-      setError('Guest login failed. Please try again.');
+      setError(err.response?.data?.error || 'Guest login failed. Please try again.');
     } finally {
       setLoading(false);
     }

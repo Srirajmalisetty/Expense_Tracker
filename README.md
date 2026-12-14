@@ -60,6 +60,24 @@ sequenceDiagram
     FE->>User: Render Pastel Charts (Chart.js)
 ```
 
+### End-to-End Execution Flow (Frontend → Backend → Database)
+
+1. **Frontend Boot (`frontend/`)**:
+   - `frontend/index.html` loads `src/main.jsx`, which mounts `src/App.jsx` and `src/styles/theme.css`.
+   - `App.jsx` checks `localStorage` for `token` and `user`. If missing, it routes to `pages/Login.jsx` or `pages/Register.jsx`; if present, it renders `components/Navbar.jsx` and `pages/Home.jsx` (or `pages/Reports.jsx`).
+2. **API Request & Dev Proxy (`frontend/src/services/api.js` → `frontend/vite.config.js`)**:
+   - Pages/components call `authAPI`, `transactionAPI`, or `reportAPI` in `src/services/api.js`.
+   - The Axios request interceptor attaches `Authorization: Bearer <token>` from `localStorage`.
+   - Vite's dev server (`localhost:5173`) proxies `/api/*` requests to the Spring Boot server at `http://localhost:8080`.
+3. **Backend Security & Routing (`backend/src/main/java/com/expensetracker/`)**:
+   - `ExpenseTrackerApplication.java` boots Spring Boot on port `8080` (`src/main/resources/application.properties`).
+   - `security/SecurityConfig.java` allows `/api/auth/**` and `/h2-console/**`, and routes all other requests through `security/JwtFilter.java`.
+   - `JwtFilter` validates the JWT with `security/JwtUtil.java`, loads the `User` via `repository/UserRepository.java`, and sets Spring's `SecurityContext`.
+4. **Controller → Service → Repository → H2 Database**:
+   - `controller/AuthController.java`, `TransactionController.java`, or `ReportController.java` validates the DTO (`dto/*`) and delegates to `service/AuthService.java`, `TransactionService.java`, or `ReportService.java`.
+   - Services run business logic and call `repository/UserRepository.java` or `repository/TransactionRepository.java` (Spring Data JPA).
+   - JPA reads/writes the H2 file database at `backend/data/expense_tracker_db` and returns JSON DTOs back to the React components.
+
 ---
 
 ## 🔐 Detailed Authentication Flow
@@ -129,6 +147,32 @@ You can inspect the relational tables and run queries against the local database
 ---
 
 ## 💻 Key Execution Commands
+
+### Manual Execution in VS Code (Step-by-Step)
+
+**Prerequisites:** Java 17+, Node.js 18+, and VS Code.
+
+1. **Open the workspace in VS Code**:
+   - Open `expense-tracker/` in VS Code (`File` → `Open Folder...`).
+2. **Terminal 1 — Start the Backend (Spring Boot on port `8080`)**:
+   - Open an integrated terminal (`Ctrl + \``) and run:
+     ```powershell
+     cd backend
+     .\mvnw.cmd spring-boot:run
+     ```
+     *(On macOS/Linux: `./mvnw spring-boot:run`. If Maven is installed globally, `mvn spring-boot:run` also works.)*
+   - Wait until you see `Started ExpenseTrackerApplication` in the terminal.
+3. **Terminal 2 — Start the Frontend (Vite + React on port `5173`)**:
+   - Click the **`+`** icon in the VS Code terminal panel to open a second terminal, then run:
+     ```powershell
+     cd frontend
+     npm install
+     npm run dev
+     ```
+     *(Windows PowerShell note: if `npm` is blocked by execution policy, run `npm.cmd install` and `npm.cmd run dev`.)*
+4. **Open the App**:
+   - Visit `http://localhost:5173` in your browser.
+   - Click **Try as Guest (with sample data)** or **Sign up here** to create an account.
 
 ### Local Development
 

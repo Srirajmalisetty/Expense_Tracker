@@ -1,5 +1,6 @@
 package com.expensetracker.dto;
 
+/** Response DTO returned by controller/ReportController.java (/api/reports/category) for the Pie chart in frontend/src/components/ReportChart.jsx. */
 public class CategorySummary {
     private String category;
     private Double amount;

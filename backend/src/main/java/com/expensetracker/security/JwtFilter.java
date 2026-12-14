@@ -16,6 +16,12 @@ import java.io.IOException;
 import java.util.Collections;
 import java.util.Optional;
 
+/**
+ * Per-request servlet filter that extracts `Authorization: Bearer <token>`,
+ * validates it via JwtUtil, loads the User from UserRepository, and sets SecurityContext.
+ * Registered in: security/SecurityConfig.java
+ * Calls: security/JwtUtil.java, repository/UserRepository.java
+ */
 @Component
 public class JwtFilter extends OncePerRequestFilter {
 

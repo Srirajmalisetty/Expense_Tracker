@@ -6,6 +6,11 @@ import Register from './pages/Register';
 import Home from './pages/Home';
 import Reports from './pages/Reports';
 
+/**
+ * Root router & session container.
+ * Defines: JWT/user state in localStorage, login/logout handlers, and protected vs public routes
+ * (pages/Home.jsx, pages/Reports.jsx, pages/Login.jsx, pages/Register.jsx).
+ */
 export default function App() {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);

@@ -3,6 +3,7 @@ package com.expensetracker.dto;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
+/** Request DTO received by controller/AuthController.java (/api/auth/login) from frontend/src/pages/Login.jsx. */
 public class LoginRequest {
 
     @NotBlank(message = "Email is required")

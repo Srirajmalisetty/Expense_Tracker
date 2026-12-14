@@ -1,6 +1,10 @@
 import { useState } from 'react';
 import ReportChart from '../components/ReportChart';
 
+/**
+ * Analytics page (`/reports`).
+ * Defines: Expense vs Income tab state and renders components/ReportChart.jsx.
+ */
 export default function Reports() {
   const [reportType, setReportType] = useState('Expense');
 

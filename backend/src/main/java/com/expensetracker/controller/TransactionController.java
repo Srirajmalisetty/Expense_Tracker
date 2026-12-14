@@ -13,6 +13,12 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Protected REST endpoints for transaction CRUD and wallet summary.
+ * Called by: frontend/src/services/api.js (transactionAPI) via /api/transactions/**
+ * Auth: Requires valid JWT (populated by security/JwtFilter.java into @AuthenticationPrincipal User).
+ * Calls: service/TransactionService.java
+ */
 @RestController
 @RequestMapping("/api/transactions")
 public class TransactionController {

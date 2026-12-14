@@ -9,6 +9,11 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+/**
+ * Public REST endpoints for user registration, login, and guest demo login.
+ * Called by: frontend/src/services/api.js (authAPI) via /api/auth/**
+ * Calls: service/AuthService.java
+ */
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {

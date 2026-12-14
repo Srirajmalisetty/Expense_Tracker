@@ -32,30 +32,33 @@ const CATEGORY_COLORS = {
   Other: '#d3d3d3',
 };
 
+/**
+ * Interactive Chart.js analytics view (Pie chart by category + Bar chart by month).
+ * Defines: categoryData and monthlyData fetched from services/api.js (reportAPI).
+ */
 export default function ReportChart({ type = 'Expense' }) {
   const [categoryData, setCategoryData] = useState([]);
   const [monthlyData, setMonthlyData] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    const loadReports = async () => {
+      setLoading(true);
+      try {
+        const [catRes, monthRes] = await Promise.all([
+          reportAPI.getCategory(type),
+          reportAPI.getMonthly(),
+        ]);
+        setCategoryData(catRes.data);
+        setMonthlyData(monthRes.data);
+      } catch (err) {
+        console.error('Failed to load reports', err);
+      } finally {
+        setLoading(false);
+      }
+    };
     loadReports();
   }, [type]);
-
-  const loadReports = async () => {
-    setLoading(true);
-    try {
-      const [catRes, monthRes] = await Promise.all([
-        reportAPI.getCategory(type),
-        reportAPI.getMonthly(),
-      ]);
-      setCategoryData(catRes.data);
-      setMonthlyData(monthRes.data);
-    } catch (err) {
-      console.error('Failed to load reports', err);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   if (loading) return <div className="spinner" />;
 

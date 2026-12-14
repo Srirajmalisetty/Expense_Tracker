@@ -10,6 +10,12 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/**
+ * Protected REST endpoints for category pie-chart and monthly bar-chart data.
+ * Called by: frontend/src/services/api.js (reportAPI) via /api/reports/**
+ * Auth: Requires valid JWT (populated by security/JwtFilter.java).
+ * Calls: service/ReportService.java
+ */
 @RestController
 @RequestMapping("/api/reports")
 public class ReportController {

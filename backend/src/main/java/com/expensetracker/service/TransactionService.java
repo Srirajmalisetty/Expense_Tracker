@@ -10,9 +10,15 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/**
+ * Transaction CRUD and dashboard summary business logic.
+ * Called by: controller/TransactionController.java
+ * Calls: repository/TransactionRepository.java (persists to H2 table `transactions`)
+ */
 @Service
 public class TransactionService {
 
@@ -23,24 +29,28 @@ public class TransactionService {
     }
 
     /**
-     * Get all transactions for a user, with optional category and date filters.
+     * Get all transactions for a user, with optional category and date range filters.
+     * Supports single-sided date filters (startDate only or endDate only).
      */
     public List<TransactionResponse> getTransactions(Long userId, String category,
                                                      String startDate, String endDate) {
         List<Transaction> transactions;
 
         boolean hasCategory = category != null && !category.isBlank();
-        boolean hasDates = startDate != null && endDate != null
-                && !startDate.isBlank() && !endDate.isBlank();
+        boolean hasStart = startDate != null && !startDate.isBlank();
+        boolean hasEnd = endDate != null && !endDate.isBlank();
 
-        if (hasCategory && hasDates) {
+        LocalDate start = hasStart ? parseDate(startDate) : LocalDate.of(1900, 1, 1);
+        LocalDate end = hasEnd ? parseDate(endDate) : LocalDate.of(9999, 12, 31);
+
+        if (hasCategory && (hasStart || hasEnd)) {
             transactions = transactionRepository.findByUserIdAndCategoryAndDateBetweenOrderByDateDesc(
-                    userId, category, LocalDate.parse(startDate), LocalDate.parse(endDate));
+                    userId, category, start, end);
         } else if (hasCategory) {
             transactions = transactionRepository.findByUserIdAndCategoryOrderByDateDesc(userId, category);
-        } else if (hasDates) {
+        } else if (hasStart || hasEnd) {
             transactions = transactionRepository.findByUserIdAndDateBetweenOrderByDateDesc(
-                    userId, LocalDate.parse(startDate), LocalDate.parse(endDate));
+                    userId, start, end);
         } else {
             transactions = transactionRepository.findByUserIdOrderByDateDesc(userId);
         }
@@ -57,7 +67,7 @@ public class TransactionService {
                 .type(request.getType())
                 .amount(request.getAmount())
                 .category(request.getCategory())
-                .date(LocalDate.parse(request.getDate()))
+                .date(parseDate(request.getDate()))
                 .description(request.getDescription() != null ? request.getDescription() : "")
                 .build();
 
@@ -82,11 +92,20 @@ public class TransactionService {
         transaction.setType(request.getType());
         transaction.setAmount(request.getAmount());
         transaction.setCategory(request.getCategory());
-        transaction.setDate(LocalDate.parse(request.getDate()));
+        transaction.setDate(parseDate(request.getDate()));
         transaction.setDescription(request.getDescription() != null ? request.getDescription() : "");
 
         transaction = transactionRepository.save(transaction);
         return toResponse(transaction);
+    }
+
+    private LocalDate parseDate(String value) {
+        try {
+            return LocalDate.parse(value);
+        } catch (DateTimeParseException ex) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Invalid date format. Expected YYYY-MM-DD");
+        }
     }
 
     /**

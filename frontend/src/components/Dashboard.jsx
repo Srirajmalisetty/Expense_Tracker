@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react';
 import { transactionAPI } from '../services/api';
 
+/**
+ * Wallet summary cards (Balance, Total Income, Total Expenses).
+ * Defines: summary state fetched from services/api.js (transactionAPI.getSummary) whenever refreshKey changes.
+ */
 export default function Dashboard({ refreshKey }) {
   const [summary, setSummary] = useState({ totalIncome: 0, totalExpense: 0, balance: 0 });
   const [loading, setLoading] = useState(true);

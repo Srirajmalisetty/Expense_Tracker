@@ -4,6 +4,11 @@ import TransactionForm from '../components/TransactionForm';
 import TransactionList from '../components/TransactionList';
 import { transactionAPI } from '../services/api';
 
+/**
+ * Main workspace page (`/`).
+ * Defines: refreshKey state to sync Dashboard & TransactionList after CRUD, plus edit modal state.
+ * Renders: components/Dashboard.jsx, components/TransactionForm.jsx, components/TransactionList.jsx.
+ */
 export default function Home() {
   const [refreshKey, setRefreshKey] = useState(0);
   const [editingTransaction, setEditingTransaction] = useState(null);

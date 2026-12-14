@@ -6,6 +6,11 @@ import jakarta.validation.constraints.*;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
+/**
+ * JPA entity mapped to H2 table `transactions`.
+ * Linked to an owning User via `user_id` foreign key.
+ * Used by: repository/TransactionRepository.java, service/TransactionService.java, service/AuthService.java
+ */
 @Entity
 @Table(name = "transactions")
 public class Transaction {

@@ -12,6 +12,10 @@ import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Global exception translator converting validation, status, and unexpected errors into JSON responses.
+ * Intercepts exceptions thrown by: controller/* and service/*
+ */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 

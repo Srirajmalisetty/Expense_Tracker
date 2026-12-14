@@ -2,6 +2,7 @@ package com.expensetracker.dto;
 
 import jakarta.validation.constraints.*;
 
+/** Request DTO received by controller/TransactionController.java (POST/PUT /api/transactions) from frontend/src/components/TransactionForm.jsx. */
 public class TransactionRequest {
 
     @NotBlank(message = "Type is required (Income or Expense)")

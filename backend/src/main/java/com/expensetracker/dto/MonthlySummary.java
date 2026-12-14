@@ -1,5 +1,6 @@
 package com.expensetracker.dto;
 
+/** Response DTO returned by controller/ReportController.java (/api/reports/monthly) for the Bar chart in frontend/src/components/ReportChart.jsx. */
 public class MonthlySummary {
     private int year;
     private int month;

@@ -1,5 +1,9 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
+/**
+ * Top navigation bar for authenticated users.
+ * Defines: links to Home (`/`) and Reports (`/reports`), user avatar/greeting, and logout action.
+ */
 export default function Navbar({ user, onLogout }) {
   const location = useLocation();
   const navigate = useNavigate();

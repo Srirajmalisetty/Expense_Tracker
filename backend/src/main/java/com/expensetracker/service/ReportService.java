@@ -10,6 +10,11 @@ import java.time.format.TextStyle;
 import java.util.*;
 import java.util.stream.Collectors;
 
+/**
+ * Chart & report aggregation logic.
+ * Called by: controller/ReportController.java
+ * Calls: repository/TransactionRepository.java
+ */
 @Service
 public class ReportService {
 

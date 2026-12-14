@@ -3,6 +3,11 @@ package com.expensetracker;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+/**
+ * Spring Boot entry point for the Expense Tracker backend.
+ * Boots Tomcat on port 8080 (from src/main/resources/application.properties)
+ * and scans com.expensetracker.* (controller, service, repository, security, model, exception).
+ */
 @SpringBootApplication
 public class ExpenseTrackerApplication {
 

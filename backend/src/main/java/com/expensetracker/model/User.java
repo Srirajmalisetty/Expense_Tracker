@@ -8,6 +8,11 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * JPA entity mapped to H2 table `users`.
+ * Owns a one-to-many list of Transaction records.
+ * Used by: repository/UserRepository.java, service/AuthService.java, security/JwtFilter.java
+ */
 @Entity
 @Table(name = "users")
 public class User {

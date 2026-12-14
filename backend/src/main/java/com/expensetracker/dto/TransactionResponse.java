@@ -1,5 +1,6 @@
 package com.expensetracker.dto;
 
+/** Response DTO returned by controller/TransactionController.java to frontend/src/components/TransactionList.jsx. */
 public class TransactionResponse {
     private Long id;
     private String type;

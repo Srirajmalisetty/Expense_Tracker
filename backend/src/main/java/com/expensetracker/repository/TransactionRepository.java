@@ -8,6 +8,10 @@ import org.springframework.data.repository.query.Param;
 import java.time.LocalDate;
 import java.util.List;
 
+/**
+ * Spring Data JPA repository for `transactions` table queries and aggregations.
+ * Called by: service/TransactionService.java, service/ReportService.java, service/AuthService.java
+ */
 public interface TransactionRepository extends JpaRepository<Transaction, Long> {
 
     List<Transaction> findByUserIdOrderByDateDesc(Long userId);

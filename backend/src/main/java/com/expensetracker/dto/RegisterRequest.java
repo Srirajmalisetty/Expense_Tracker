@@ -4,6 +4,7 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
+/** Request DTO received by controller/AuthController.java (/api/auth/register) from frontend/src/pages/Register.jsx. */
 public class RegisterRequest {
 
     @NotBlank(message = "Name is required")

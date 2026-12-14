@@ -9,6 +9,10 @@ import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
 
+/**
+ * Utility for signing and verifying HS256 JWT tokens using secret/expiration from application.properties.
+ * Called by: service/AuthService.java (token generation), security/JwtFilter.java (token validation)
+ */
 @Component
 public class JwtUtil {
 

@@ -17,6 +17,11 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import java.util.Arrays;
 import java.util.List;
 
+/**
+ * Spring Security configuration: stateless JWT auth, CORS for frontend origins, and BCrypt encoder.
+ * Permits /api/auth/** and /h2-console/**; protects all other routes with JwtFilter.
+ * Wired with: security/JwtFilter.java and application.properties (app.cors.allowed-origins)
+ */
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {

@@ -2,6 +2,10 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { authAPI } from '../services/api';
 
+/**
+ * Registration page component.
+ * Defines: account creation form with client-side validation; calls services/api.js (authAPI.register).
+ */
 export default function Register({ onLogin }) {
   const [form, setForm] = useState({ name: '', email: '', password: '', confirmPassword: '' });
   const [error, setError] = useState('');
@@ -39,7 +43,9 @@ export default function Register({ onLogin }) {
       onLogin(res.data);
       navigate('/');
     } catch (err) {
-      setError(err.response?.data?.error || 'Registration failed. Please try again.');
+      const fieldErrors = err.response?.data?.errors;
+      const firstFieldError = fieldErrors ? Object.values(fieldErrors)[0] : null;
+      setError(firstFieldError || err.response?.data?.error || 'Registration failed. Please try again.');
     } finally {
       setLoading(false);
     }

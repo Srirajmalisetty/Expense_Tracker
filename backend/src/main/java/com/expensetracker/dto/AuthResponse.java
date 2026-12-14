@@ -1,5 +1,6 @@
 package com.expensetracker.dto;
 
+/** Response DTO returned by controller/AuthController.java (/register, /login, /guest) to frontend/src/pages/Login.jsx & Register.jsx. */
 public class AuthResponse {
     private String token;
     private Long userId;

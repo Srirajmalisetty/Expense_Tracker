@@ -1,34 +1,37 @@
 import { useEffect, useState } from 'react';
 import { transactionAPI } from '../services/api';
-import CategoryBadge, { getCategoryConfig } from './CategoryBadge';
+import { getCategoryConfig } from './CategoryBadge';
 
 const ALL_CATEGORIES = ['Food', 'Travel', 'Shopping', 'Bills', 'Health', 'Entertainment', 'Salary', 'Investment', 'Freelance', 'Other'];
 
+/**
+ * Filterable list of user transactions with Edit and Delete actions.
+ * Defines: transactions & filter state; calls services/api.js (transactionAPI.getAll / delete).
+ */
 export default function TransactionList({ refreshKey, onEdit, onRefresh }) {
   const [transactions, setTransactions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [filters, setFilters] = useState({ category: '', startDate: '', endDate: '' });
 
   useEffect(() => {
+    const loadTransactions = async () => {
+      setLoading(true);
+      try {
+        const params = {};
+        if (filters.category) params.category = filters.category;
+        if (filters.startDate) params.startDate = filters.startDate;
+        if (filters.endDate) params.endDate = filters.endDate;
+
+        const res = await transactionAPI.getAll(params);
+        setTransactions(res.data);
+      } catch (err) {
+        console.error('Failed to load transactions', err);
+      } finally {
+        setLoading(false);
+      }
+    };
     loadTransactions();
   }, [refreshKey, filters]);
-
-  const loadTransactions = async () => {
-    setLoading(true);
-    try {
-      const params = {};
-      if (filters.category) params.category = filters.category;
-      if (filters.startDate) params.startDate = filters.startDate;
-      if (filters.endDate) params.endDate = filters.endDate;
-
-      const res = await transactionAPI.getAll(params);
-      setTransactions(res.data);
-    } catch (err) {
-      console.error('Failed to load transactions', err);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const handleDelete = async (id) => {
     if (!confirm('Delete this transaction?')) return;
@@ -52,6 +55,7 @@ export default function TransactionList({ refreshKey, onEdit, onRefresh }) {
   const formatCurrency = (val) => '₹' + Number(val).toLocaleString('en-IN');
 
   const formatDate = (dateStr) => {
+    if (!dateStr) return '';
     const d = new Date(dateStr + 'T00:00:00');
     return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
   };
