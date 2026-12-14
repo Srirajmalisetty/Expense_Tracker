@@ -17,6 +17,14 @@ export default function Login({ onLogin }) {
     setError('');
   };
 
+  const getAuthErrorMessage = (err, fallback) => {
+    if (err.response?.data?.error) return err.response.data.error;
+    if (!err.response || err.response.status >= 500) {
+      return 'Cannot reach the backend server. Make sure Spring Boot is running on port 8080.';
+    }
+    return fallback;
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!form.email || !form.password) {
@@ -30,7 +38,7 @@ export default function Login({ onLogin }) {
       onLogin(res.data);
       navigate('/');
     } catch (err) {
-      setError(err.response?.data?.error || 'Login failed. Please check your credentials.');
+      setError(getAuthErrorMessage(err, 'Login failed. Please check your credentials.'));
     } finally {
       setLoading(false);
     }
@@ -44,7 +52,7 @@ export default function Login({ onLogin }) {
       onLogin(res.data);
       navigate('/');
     } catch (err) {
-      setError(err.response?.data?.error || 'Guest login failed. Please try again.');
+      setError(getAuthErrorMessage(err, 'Guest login failed. Please try again.'));
     } finally {
       setLoading(false);
     }
@@ -95,6 +103,7 @@ export default function Login({ onLogin }) {
         <div className="auth-divider">or</div>
 
         <button
+          type="button"
           className="btn btn-secondary"
           style={{ width: '100%' }}
           onClick={handleGuestLogin}
