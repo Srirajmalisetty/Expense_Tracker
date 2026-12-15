@@ -68,9 +68,9 @@ sequenceDiagram
 2. **API Request & Dev Proxy (`frontend/src/services/api.js` → `frontend/vite.config.js`)**:
    - Pages/components call `authAPI`, `transactionAPI`, or `reportAPI` in `src/services/api.js`.
    - The Axios request interceptor attaches `Authorization: Bearer <token>` from `localStorage`.
-   - Vite's dev server (`localhost:5173`) proxies `/api/*` requests to the Spring Boot server at `http://localhost:8080`.
+   - Vite's dev server (`localhost:5173`) proxies `/api/*` requests to the Spring Boot server at `http://localhost:8082`.
 3. **Backend Security & Routing (`backend/src/main/java/com/expensetracker/`)**:
-   - `ExpenseTrackerApplication.java` boots Spring Boot on port `8080` (`src/main/resources/application.properties`).
+   - `ExpenseTrackerApplication.java` boots Spring Boot on port `8082` (`src/main/resources/application.properties`).
    - `security/SecurityConfig.java` allows `/api/auth/**` and `/h2-console/**`, and routes all other requests through `security/JwtFilter.java`.
    - `JwtFilter` validates the JWT with `security/JwtUtil.java`, loads the `User` via `repository/UserRepository.java`, and sets Spring's `SecurityContext`.
 4. **Controller → Service → Repository → H2 Database**:
@@ -100,13 +100,13 @@ You can configure both the frontend and backend using environment variables. Bel
 
 | Variable Name | Required | Default Value | Description |
 | :--- | :--- | :--- | :--- |
-| `VITE_API_URL` | No | `/api` | The base URL of the backend REST API. In development, it defaults to `/api` which is proxied to `localhost:8080`. In production, set it to the backend domain (e.g., `https://api.domain.com`). |
+| `VITE_API_URL` | No | `/api` | The base URL of the backend REST API. In development, it defaults to `/api` which is proxied to `localhost:8082`. In production, set it to the backend domain (e.g., `https://api.domain.com`). |
 
 ### Backend Environment Variables (`backend/`)
 
 | Variable Name | Required | Default Value | Description |
 | :--- | :--- | :--- | :--- |
-| `SERVER_PORT` | No | `8080` | Port on which the Spring Boot web server runs. |
+| `SERVER_PORT` | No | `8082` | Port on which the Spring Boot web server runs. |
 | `ALLOWED_ORIGINS` | No | `http://localhost:5173,http://localhost:3000` | Comma-separated list of allowed frontend domains for CORS policy. |
 | `SPRING_DATASOURCE_URL` | No | `jdbc:h2:file:./data/expense_tracker_db` | Connection string for the H2 database file. |
 | `APP_JWT_SECRET` | No | `ExpenseTrackerSuperSecretKey...` | Cryptographic secret used to sign and verify JWT authorization tokens. |
@@ -131,7 +131,7 @@ You can configure both the frontend and backend using environment variables. Bel
 You can inspect the relational tables and run queries against the local database while the backend is running.
 
 1. Start the Spring Boot backend server (`mvn spring-boot:run`).
-2. Open your web browser and navigate to `http://localhost:8080/h2-console`.
+2. Open your web browser and navigate to `http://localhost:8082/h2-console`.
 3. Fill in the connection settings exactly as follows:
    - **Driver Class**: `org.h2.Driver`
    - **JDBC URL**: `jdbc:h2:file:./data/expense_tracker_db`
@@ -189,7 +189,7 @@ You can inspect the relational tables and run queries against the local database
 | **Build Backend JAR** | `backend/` | `mvn clean package -DskipTests` |
 | **Build Frontend Static Assets** | `frontend/` | `npm run build` (Outputs to `dist/`) |
 | **Build Docker Container** | `backend/` | `docker build -t expense-tracker-backend .` |
-| **Run Docker Container** | `backend/` | `docker run -p 8080:8080 expense-tracker-backend` |
+| **Run Docker Container** | `backend/` | `docker run -e SERVER_PORT=8080 -p 8080:8080 expense-tracker-backend` |
 
 ### Deployment & Git Commands
 

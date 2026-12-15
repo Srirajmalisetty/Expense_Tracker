@@ -5,7 +5,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 /**
  * Spring Boot entry point for the Expense Tracker backend.
- * Boots Tomcat on port 8080 (from src/main/resources/application.properties)
+ * Boots Tomcat on port 8082 (from src/main/resources/application.properties)
  * and scans com.expensetracker.* (controller, service, repository, security, model, exception).
  */
 @SpringBootApplication

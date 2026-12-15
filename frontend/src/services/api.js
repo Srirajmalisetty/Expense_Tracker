@@ -2,7 +2,7 @@ import axios from 'axios';
 
 /**
  * Central Axios HTTP client for all frontend -> backend API calls.
- * Dev requests to `/api/*` are proxied by `frontend/vite.config.js` to `http://localhost:8080/api/*`.
+ * Dev requests to `/api/*` are proxied by `frontend/vite.config.js` to `http://localhost:8082/api/*`.
  */
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || '/api',
