@@ -7,8 +7,9 @@ export default defineConfig({
     port: 5173,
     proxy: {
       '/api': {
-        target: 'http://localhost:8082',
+        target: 'https://expense-tracker-5v67.onrender.com',
         changeOrigin: true,
+        secure: true,
       },
     },
   },
