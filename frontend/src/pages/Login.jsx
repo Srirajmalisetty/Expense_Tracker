@@ -20,7 +20,7 @@ export default function Login({ onLogin }) {
   const getAuthErrorMessage = (err, fallback) => {
     if (err.response?.data?.error) return err.response.data.error;
     if (!err.response || err.response.status >= 500) {
-      return 'Cannot reach the backend server. Make sure Spring Boot is running on port 8080.';
+      return 'Cannot reach the backend server. Make sure Spring Boot is running on port 8082.';
     }
     return fallback;
   };
