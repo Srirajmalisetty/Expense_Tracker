@@ -1,6 +1,6 @@
 # 💰 Expense Tracker
 
-A full-stack, responsive expense tracking web application featuring a soft pastel glassmorphism UI, JWT authentication, visual interactive charts, and pre-seeded demo data.
+A full-stack, responsive expense tracking web application featuring a soft pastel glassmorphism UI, JWT authentication, visual interactive charts, and pre-seeded demo data and files.
 
 The project is split into a **React (Vite)** frontend SPA and a **Java Spring Boot** backend REST API.
 
